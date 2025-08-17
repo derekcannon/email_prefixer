@@ -1,7 +1,11 @@
 require 'email_prefixer/version'
 require 'email_prefixer/configuration'
 require 'email_prefixer/interceptor'
-require 'email_prefixer/railtie' if defined?(Rails)
+
+# Only load the railtie when Rails is fully loaded and ready
+if defined?(Rails) && defined?(Rails::Railtie)
+  require 'email_prefixer/railtie'
+end
 
 module EmailPrefixer
   class << self

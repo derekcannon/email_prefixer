@@ -24,6 +24,22 @@ Add this line to your application's Gemfile:
 gem 'email_prefixer'
 ```
 
+## Rails 7.2+ Compatibility
+
+This gem is compatible with Rails 7.2+, but note that the preview interceptor behavior has changed:
+
+- **Email delivery prefixing**: Works exactly the same in all Rails versions
+- **Email preview prefixing**: In Rails 7.2+, preview interceptors are handled differently by the framework. The gem now only registers delivery interceptors to ensure compatibility.
+
+**Important for Rails 7.2+**: Due to changes in ActionMailer's initialization process, you may need to manually register the interceptor in your application. Add this to your application's initializer:
+
+```ruby
+# config/initializers/email_prefixer.rb
+ActionMailer::Base.register_email_prefixer_interceptor
+```
+
+The gem automatically detects your Rails version and applies the appropriate configuration.
+
 ## Configuration
 All EmailPrefixer configuration can be customized using
 a standard Rails config initializer.
